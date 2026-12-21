@@ -1068,6 +1068,15 @@ details p {
 .event-body h4 {
   margin-top: 1.75rem;
 }
+.event-body ul {
+  padding-inline-start: 1.25rem;
+}
+.event-body li + li {
+  margin-top: 0.5rem;
+}
+.event-body li::marker {
+  color: var(--purple);
+}
 .event-body table {
   display: block;
   max-width: 100%;
@@ -1092,8 +1101,10 @@ details p {
 }
 .event-photos img {
   display: block;
-  max-width: 100%;
+  width: 100%;
   height: auto;
+  /* Reserve space while loading, then use each photograph's own proportions. */
+  aspect-ratio: auto 3 / 2;
 }
 .event-photos figcaption {
   margin-top: 0.5rem;
