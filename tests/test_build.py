@@ -104,12 +104,30 @@ class ActivityPublishingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build.validate(self.entry, root)
 
-    def test_cancelled_event_keeps_source_but_not_registration_action(self):
-        self.entry["status"] = "cancelled"
-        html = build.event_html(self.entry, "en")
-        self.assertIn("Cancelled", html)
-        self.assertIn(self.entry["source_url"], html)
-        self.assertNotIn(self.entry["registration_url"], html)
+    def test_closed_activities_do_not_invite_registration_in_either_language(self):
+        for status in ("completed", "cancelled"):
+            self.entry["status"] = status
+            for lang, labels in build.LABELS.items():
+                with self.subTest(status=status, lang=lang):
+                    card = build.announcement(self.entry, lang)
+                    article = build.event_html(self.entry, lang)
+                    for html in (card, article):
+                        self.assertIn(labels[status], html)
+                        self.assertIn('datetime="2026-12-08"', html)
+                        self.assertNotIn(self.entry["registration_url"], html)
+                        self.assertNotIn("2026-11-14", html)
+                        self.assertNotIn("2026-11-21", html)
+                        self.assertNotIn(labels["details"], html)
+                        self.assertNotIn(labels["links"], html)
+                    self.assertIn(self.entry["source_url"], article)
+                    self.assertIn(labels["recap" if status == "completed" else "view_details"], card)
+
+    def test_announced_activity_still_offers_registration(self):
+        for lang, labels in build.LABELS.items():
+            card = build.announcement(self.entry, lang)
+            self.assertIn(labels["details"], card)
+            self.assertIn(self.entry["registration_deadline"], card)
+            self.assertIn(self.entry["registration_url"], build.event_html(self.entry, lang))
 
     def test_full_build_handles_new_projects_and_an_empty_archive(self):
         with tempfile.TemporaryDirectory() as folder:

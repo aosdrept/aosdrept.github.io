@@ -25,6 +25,8 @@ MONTHS = {
 LABELS = {
     "ro": {
         "featured": "Anunț în prim-plan", "published": "Publicat la",
+        "recap": "Vezi retrospectiva", "view_details": "Vezi detaliile",
+        "originally_published": "Anunț publicat la",
         "details": "Detalii și participare", "registration": "Înscriere",
         "deadline": "Termen de înscriere", "location": "Locul desfășurării",
         "source": "Anunțul original", "links": "Participare și informații",
@@ -36,6 +38,8 @@ LABELS = {
     },
     "en": {
         "featured": "Featured announcement", "published": "Published on",
+        "recap": "Read the recap", "view_details": "View details",
+        "originally_published": "Originally announced on",
         "details": "Details and participation", "registration": "Registration",
         "deadline": "Registration deadline", "location": "Location",
         "source": "Original announcement", "links": "Participation and information",
@@ -266,31 +270,49 @@ def date_range(entry, lang):
     return value
 
 
+def is_closed(entry):
+    """Editors confirm the status. A past date alone does not close an activity."""
+    return entry["status"] in ("completed", "cancelled")
+
+
+def activity_status(entry, lang):
+    labels = LABELS[lang]
+    return labels[entry["kind"]] + " · " + labels[entry["status"]]
+
+
 def announcement(entry, lang):
     labels = LABELS[lang]
     if not entry:
         return f'<p class="announcement-card">{labels["empty"]}</p>'
+    closed = is_closed(entry)
+    date_line = f'{labels["published"]} {time_html(entry["published_date"], lang)}'
+    details_label = labels["details"]
+    if closed:
+        date_line = date_range(entry, lang) or date_line
+        details_label = labels["recap"] if entry["status"] == "completed" else labels["view_details"]
     deadline = ""
-    if entry.get("registration_deadline"):
+    if not closed and entry.get("registration_deadline"):
         deadline = f'<p class="deadline"><strong>{labels["deadline"]}</strong><br>{time_html(entry["registration_deadline"], lang)}</p>'
-    return render_template("announcement.html", featured_label=labels["featured"],
-        published_label=labels["published"], published_date=time_html(entry["published_date"], lang),
+    return render_template("announcement.html",
+        featured_label=activity_status(entry, lang) if closed else labels["featured"], date_line=date_line,
         title=text(entry[lang]["title"]), summary=text(entry[lang]["summary"]),
-        deadline=deadline, id=entry["id"], details_label=labels["details"])
+        deadline=deadline, id=entry["id"], details_label=details_label)
 
 
 def event_html(entry, lang):
     labels = LABELS[lang]
     translation = entry[lang]
+    closed = is_closed(entry)
     facts = []
     if translation.get("location"):
         facts.append((labels["location"], text(translation["location"])))
-    if entry.get("registration_deadline"):
-        facts.append((labels["deadline"], time_html(entry["registration_deadline"], lang)))
-    for deadline in entry.get("deadlines") or []:
-        facts.append((text(deadline["label_" + lang]), time_html(deadline["date"], lang)))
+    if not closed:
+        if entry.get("registration_deadline"):
+            facts.append((labels["deadline"], time_html(entry["registration_deadline"], lang)))
+        for deadline in entry.get("deadlines") or []:
+            facts.append((text(deadline["label_" + lang]), time_html(deadline["date"], lang)))
     fact_html = '<dl class="event-dates event-facts">' + "".join(f"<div><dt>{key}</dt><dd>{value}</dd></div>" for key, value in facts) + "</dl>" if facts else ""
-    if entry.get("registration_deadline") or entry.get("deadlines"):
+    if not closed and (entry.get("registration_deadline") or entry.get("deadlines")):
         fact_html += f'<p class="note">{labels["timezone"]}</p>'
     photos = []
     for photo in entry.get("photos") or []:
@@ -300,16 +322,20 @@ def event_html(entry, lang):
         photos.append(f'<figure><img src="{text(photo["image"])}" alt="{text(photo["alt_" + lang])}" loading="lazy" decoding="async">' + (f'<figcaption>{text(caption)}</figcaption>' if caption else "") + "</figure>")
     photos_html = '<div class="event-photos">' + "".join(photos) + "</div>" if photos else ""
     links = []
-    # Preserve past registration links as references without advertising registration after cancellation.
-    if entry.get("registration_url") and entry["status"] not in ("completed", "cancelled"):
+    if not closed and entry.get("registration_url"):
         links.append(f'<a class="button dark" href="{text(entry["registration_url"])}">{labels["registration"]}</a>')
     if entry.get("source_url"):
         links.append(f'<a class="text-link" href="{text(entry["source_url"])}">{labels["source"]}</a>')
-    links_html = f'<section class="event-registration"><h4>{labels["links"]}</h4><div class="event-actions">' + "".join(links) + f'</div><p class="note">{labels["external"]}</p></section>' if links else ""
+    links_html = ""
+    if closed and links:
+        links_html = '<div class="event-actions">' + "".join(links) + "</div>"
+    elif links:
+        links_html = f'<section class="event-registration"><h4>{labels["links"]}</h4><div class="event-actions">' + "".join(links) + f'</div><p class="note">{labels["external"]}</p></section>'
     return render_template("event.html", id=entry["id"], title=text(translation["title"]),
-        status=labels[entry["kind"]] + " · " + labels[entry["status"]], date=date_range(entry, lang),
+        status=activity_status(entry, lang), date=date_range(entry, lang),
         summary=text(translation["summary"]), facts=fact_html, body=rich_text(translation["body"]),
-        photos=photos_html, links=links_html, published_label=labels["published"],
+        photos=photos_html, links=links_html,
+        published_label=labels["originally_published"] if closed else labels["published"],
         published_date=time_html(entry["published_date"], lang))
 
 

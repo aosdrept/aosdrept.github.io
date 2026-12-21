@@ -1,32 +1,55 @@
 {
   "visible": true,
-  "featured": true,
+  "featured": false,
   "kind": "event",
-  "status": "announced",
+  "status": "completed",
   "published_date": "2026-11-05",
   "date": "2026-12-08",
   "end_date": "",
-  "registration_deadline": "2026-11-14T23:59",
-  "registration_url": "https://forms.cloud.microsoft/e/T8sPnFnCZa",
+  "registration_deadline": "",
+  "registration_url": "",
   "source_url": "https://www.facebook.com/dreptovidius/posts/pfbid027pzTpmPhsAjPuRNTFNeJ5vu3b6CFwHbcFwSCaLP6VYhyJbUHt142dBAjxJiK1ho7l",
-  "deadlines": [
+  "deadlines": [],
+  "photos": [
     {
-      "label_ro": "Soluționarea speței",
-      "label_en": "Case solution deadline",
-      "date": "2026-11-21T23:59"
+      "image": "/assets/uploads/proces-simulat-2026/sala.jpg",
+      "alt_ro": "Două echipe în robă, în picioare la mesele din fața băncilor ocupate de studenți.",
+      "alt_en": "Two teams in robes stand at tables in front of rows of students in the courtroom.",
+      "caption_ro": "În sala de judecată",
+      "caption_en": "Inside the courtroom"
+    },
+    {
+      "image": "/assets/uploads/proces-simulat-2026/pledoarii.jpg",
+      "alt_ro": "O studentă se adresează instanței în timp ce colega ei consultă documentele de pe masă.",
+      "alt_en": "A student addresses the court while her teammate checks the papers on the table.",
+      "caption_ro": "Susținerea pledoariei",
+      "caption_en": "Oral argument"
+    },
+    {
+      "image": "/assets/uploads/proces-simulat-2026/pregatire.jpg",
+      "alt_ro": "Doi studenți urmăresc ședința cu notițele și dosarul în față.",
+      "alt_en": "Two students follow the hearing with their notes and case papers in front of them.",
+      "caption_ro": "Studiul dosarului",
+      "caption_en": "Reviewing the case file"
+    },
+    {
+      "image": "/assets/uploads/proces-simulat-2026/argumente.jpg",
+      "alt_ro": "Un student citește de pe o mapă, iar colega lui urmărește textul pe un bloc de notițe.",
+      "alt_en": "A student reads from a clipboard while his teammate follows along on a notepad.",
+      "caption_ro": "Prezentarea argumentelor",
+      "caption_en": "Presenting the case"
     }
   ],
-  "photos": [],
   "ro": {
     "title": "Proces simulat de drept civil",
-    "summary": "Studenții din anii III și IV pot participa în echipe de câte doi. O ocazie de a aplica noțiunile de drept civil și de a exersa argumentarea juridică.",
-    "location": "",
-    "body": "<p>Un exercițiu practic de drept civil, organizat de Facultatea de Drept și Științe Administrative a Universității „Ovidius”, cu participarea AOSD, în cadrul Săptămânii profesiilor juridice.</p><h4>Cine poate participa</h4><p>Studenți din anii III și IV, în echipe de câte două persoane.</p><p>După încheierea înscrierilor, echipele primesc speța pe care trebuie să o soluționeze până la termenul indicat.</p><h4>Informații practice</h4><p>Data de 8 decembrie este indicată în formularul de înscriere. Activitatea face parte din Săptămâna profesiilor juridice (7–11 decembrie 2026). Ora și locul nu sunt precizate în anunțul consultat.</p><p>Formularul de înscriere este în limba română și este găzduit pe Microsoft Forms. Informații verificate la 13 noiembrie 2026, pe baza anunțului și a formularului organizatorului.</p>"
+    "summary": "Trei echipe de studenți din anii III și IV au pledat la Judecătoria Constanța. Toate trei au fost premiate la încheierea Săptămânii profesiilor juridice.",
+    "location": "Judecătoria Constanța",
+    "body": "<h4>Echipele premiate</h4><p>Pe 11 decembrie 2026, echipele au primit distincții care poartă numele celor trei valori ale AOSD. Premiile au fost oferite cu sprijinul Editurii Solomon.</p><ul><li><strong>Veritas</strong> — Daniela Ghițoi și Alexandra Cenușă, anul IV</li><li><strong>Integritas</strong> — Eduard Rogoveanu și Bogdan Zamfirescu, anul III</li><li><strong>Excellentia</strong> — Mihai Manole și Sabina Lupu, anul IV</li></ul><h4>În sala de judecată</h4><p>Pe 8 decembrie, aproximativ 60 de studenți din toți anii de studiu, de la programele de Drept cu frecvență și cu frecvență redusă, au luat parte la procesul simulat.</p><p>Echipele și-au pregătit argumentele sub îndrumarea judecătorului Adrian Ionescu, președintele Judecătoriei Constanța, a asist. univ. dr. Anthony Murphy (FDSA) și a doctorandului Theodor Oprea, auditor de justiție la Institutul Național al Magistraturii.</p><p>Facultatea de Drept și Științe Administrative a Universității „Ovidius” din Constanța a organizat procesul simulat împreună cu Judecătoria Constanța și AOSD, în cadrul celei de-a IV-a ediții a Săptămânii profesiilor juridice.</p><h4>Fotografii</h4><p>Vezi <a href=\"https://www.facebook.com/dreptovidius/posts/pfbid0VVaw3Ckd91tVx5ZXaFD3WAgWZ4DDhnQ7asUxP3exPbaY14nPCbWHpHAgYDfkmJ2Kl\">albumul procesului simulat pe Facebook</a> și <a href=\"https://www.instagram.com/dreptovidius/p/Dg0Ci_PCPxx/\">fotografiile de la premiere pe Instagram</a>.</p>"
   },
   "en": {
     "title": "Civil law moot court",
-    "summary": "Third- and fourth-year students can take part in teams of two. An opportunity to apply civil law knowledge and practise legal argument.",
-    "location": "",
-    "body": "<p>A practical civil law exercise organised by the Faculty of Law and Administrative Sciences at Ovidius University, with AOSD’s participation, as part of Legal Professions Week.</p><h4>Who can take part</h4><p>Third- and fourth-year students, in teams of two.</p><p>After registration closes, teams will receive the case they need to solve by the stated deadline.</p><h4>Practical information</h4><p>The registration form specifies 8 December. The activity is part of Legal Professions Week (7–11 December 2026). The announcement reviewed does not specify a time or venue.</p><p>The registration form is in Romanian and hosted on Microsoft Forms. Information checked on 13 November 2026 against the organiser’s announcement and registration form.</p>"
+    "summary": "Three teams of third- and fourth-year law students argued a civil case at Constanța District Court. All three received awards at the close of Legal Professions Week.",
+    "location": "Constanța District Court",
+    "body": "<h4>Award recipients</h4><p>The awards presented on 11 December 2026 take their names from AOSD’s three values. Editura Solomon supported the awards.</p><ul><li><strong>Veritas</strong> — Daniela Ghițoi and Alexandra Cenușă, fourth year</li><li><strong>Integritas</strong> — Eduard Rogoveanu and Bogdan Zamfirescu, third year</li><li><strong>Excellentia</strong> — Mihai Manole and Sabina Lupu, fourth year</li></ul><h4>In the courtroom</h4><p>Around 60 students attended the hearing on 8 December, representing every year of the full-time and part-time law programmes.</p><p>The teams worked with Judge Adrian Ionescu, President of Constanța District Court, Dr Anthony Murphy, a teaching assistant at the faculty, and Theodor Oprea, a doctoral student and judicial trainee at the National Institute of Magistracy.</p><p>The Faculty of Law and Administrative Sciences at Ovidius University of Constanța organised the moot court with Constanța District Court and AOSD as part of the fourth edition of Legal Professions Week.</p><h4>Photographs</h4><p>Browse the <a href=\"https://www.facebook.com/dreptovidius/posts/pfbid0VVaw3Ckd91tVx5ZXaFD3WAgWZ4DDhnQ7asUxP3exPbaY14nPCbWHpHAgYDfkmJ2Kl\">moot court album on Facebook</a> and the <a href=\"https://www.instagram.com/dreptovidius/p/Dg0Ci_PCPxx/\">award ceremony photos on Instagram</a>.</p>"
   }
 }
